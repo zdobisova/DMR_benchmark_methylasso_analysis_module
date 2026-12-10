@@ -3,9 +3,11 @@
 Note from Zuzka: in the bash script, there is an absolute path to reference the MethyLasso.R script, this might need to be changed.
 
 # Installation
+```bash
 conda env create -f methylasso-main/conda_env.yml
 conda activate MethyLasso
 R CMD INSTALL --preclean methylasso-main
+```
 
 # Running analysis script:
 

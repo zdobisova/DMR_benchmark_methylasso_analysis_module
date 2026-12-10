@@ -19,7 +19,7 @@ bash run_methylasso.sh  <input_directory> <output_directory>
 ```bash
 Rscript MethyLasso.R --n1 <group1> --c1 <condition1_replicate1,condition1_replicate2,..> --n2 <group2> --c2 <condition2_replicate1,condition2_replicate2,..>
 ```
-Hint: `--c1 <....>` can be referenced by `$(ls noh_sorted_control_sample*tsv |tr '\n' ','|sed 's/,$//')`
+Hint: `--c1 <....>` can be referenced by `$(ls "$indir"/noh_sorted_control_sample*tsv | tr '\n' ',' | sed 's/,$//')`
 
 # Output files:
 Outputs `treatment_vs_control_dmrs.tsv` and a bunch of pdf files in output directory.

@@ -1,0 +1,19 @@
+# macOS metadata
+.DS_Store
+._*
+
+# Compiled C/C++ object files and libraries
+# Files from the compilation of methylasso env (may be specific to computer architecture) 
+*.o
+*.so
+*.dylib
+*.dll
+
+# R session files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# R package installation temporary files
+00LOCK*/

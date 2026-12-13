@@ -23,6 +23,7 @@ Hint: `--c1 <....>` can be referenced by `$(ls "$indir"/noh_sorted_control_sampl
 
 # Output files:
 Outputs `treatment_vs_control_dmrs.tsv` and a bunch of pdf files in output directory.
+specify output directory via -o argument 
 
 `treatment_vs_control_dmrs.tsv` contains DMR analysis results.
 

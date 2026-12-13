@@ -65,7 +65,6 @@ raw_methylasso_output_dir <- paste0(output_dir, '/raw_methylasso_outputs/')
 if (!requireNamespace("MethyLasso", quietly = TRUE)) {
     message("Installing MethyLasso from source...")
     message("Installation library: ", .Library)
-
     install.packages("Methylasso/", repos = NULL, type = "source",lib = .Library)
 }
 
@@ -73,6 +72,24 @@ if (!requireNamespace("MethyLasso", quietly = TRUE)) {
     stop("MethyLasso installation failed")}
 
 message("MethyLasso version: ", packageVersion("MethyLasso"))
+
+
+
+#Check the input format 
+for (file in files) {
+    message("Inspecting file: ", file)
+
+    df <- data.table::fread(
+        file,
+        nrows = 5,
+        header = FALSE
+    )
+
+    print(df)
+    print(sapply(df, class))
+}
+
+
 
 system2(command = "Rscript",
     args = c("Methylasso/MethyLasso.R", 

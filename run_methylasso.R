@@ -57,8 +57,9 @@ raw_methylasso_output_dir <- paste0(output_dir, '/raw_methylasso_outputs/')
 
 #RUNNING THE ANALYSIS 
 
-print(shQuote(paste(files_grp1, collapse = ",")))#for debugging 
-print(shQuote(paste(files_grp2, collapse = ",")))#for debugging 
+if (!requireNamespace("MethyLasso", quietly = TRUE)) {
+    stop("MethyLasso is missing from the software environment")
+}
 
 system2(command = "Rscript",
     args = c("Methylasso/MethyLasso.R", 

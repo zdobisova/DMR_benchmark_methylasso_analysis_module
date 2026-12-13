@@ -60,9 +60,9 @@ raw_methylasso_output_dir <- paste0(output_dir, '/raw_methylasso_outputs/')
 print(shQuote(paste(files_grp1, collapse = ",")))#for debugging 
 print(shQuote(paste(files_grp2, collapse = ",")))#for debugging 
 
-system2(
-    command = "Rscript Methylasso/MethyLasso.R",
-    args = c("-n1", group1_name, "-c1", shQuote(paste(files_grp1, collapse = ",")), 
+system2(command = "Rscript",
+    args = c("Methylasso/MethyLasso.R", 
+    		"-n1", group1_name, "-c1", shQuote(paste(files_grp1, collapse = ",")), 
     		"-n2", group2_name, "-c2", shQuote(paste(files_grp2, collapse = ",")),
     		"-o", raw_methylasso_output_dir, 
     		"-s", "TRUE" #Skip LMR, UMR, DMV and PMD identification to focus on DMRs

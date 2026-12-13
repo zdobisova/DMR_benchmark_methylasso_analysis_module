@@ -65,8 +65,8 @@ system2(
     args = c("-n1", group1_name, "-c1", shQuote(paste(files_grp1, collapse = ",")), 
     		"-n2", group2_name, "-c2", shQuote(paste(files_grp2, collapse = ",")),
     		"-o", raw_methylasso_output_dir, 
-    		"-s", "TRUE", #Skip LMR, UMR, DMV and PMD identification to focus on DMRs
-    		#"-f", "FALSE" #can choose to skip pdf figure generation but i think it's cute to look at them during the dev phase 
+    		"-s", "TRUE" #Skip LMR, UMR, DMV and PMD identification to focus on DMRs
+    		#, "-f", "FALSE" #can choose to skip pdf figure generation but i think it's cute to look at them during the dev phase 
     		))
 
 #Outputs `treatment_vs_control_dmrs.tsv` and a bunch of pdf files in output directory

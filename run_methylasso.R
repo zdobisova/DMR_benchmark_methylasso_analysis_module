@@ -57,9 +57,22 @@ raw_methylasso_output_dir <- paste0(output_dir, '/raw_methylasso_outputs/')
 
 #RUNNING THE ANALYSIS 
 
+#if (!requireNamespace("MethyLasso", quietly = TRUE)) {
+#    stop("MethyLasso is missing from the software environment")}
+
+# INSTALL METHYLASSO IF MISSING - remove in the final benchmark for reproducibility
+
 if (!requireNamespace("MethyLasso", quietly = TRUE)) {
-    stop("MethyLasso is missing from the software environment")
+    message("Installing MethyLasso from source...")
+    message("Installation library: ", .Library)
+
+    install.packages("Methylasso/", repos = NULL, type = "source",lib = .Library)
 }
+
+if (!requireNamespace("MethyLasso", quietly = TRUE)) {
+    stop("MethyLasso installation failed")}
+
+message("MethyLasso version: ", packageVersion("MethyLasso"))
 
 system2(command = "Rscript",
     args = c("Methylasso/MethyLasso.R", 

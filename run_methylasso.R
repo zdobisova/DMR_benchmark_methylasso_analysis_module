@@ -57,8 +57,8 @@ raw_methylasso_output_dir <- paste0(output_dir, '/raw_methylasso_outputs/')
 
 #RUNNING THE ANALYSIS 
 
-print(shQuote(paste(files_grp1, collapse = ","))#for debugging 
-print(shQuote(paste(files_grp2, collapse = ","))#for debugging 
+print(shQuote(paste(files_grp1, collapse = ",")))#for debugging 
+print(shQuote(paste(files_grp2, collapse = ",")))#for debugging 
 
 system2(
     command = "Rscript Methylasso/MethyLasso.R",

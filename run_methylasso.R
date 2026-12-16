@@ -111,7 +111,7 @@ if (!file.exists(DMR_file)) {stop("MethyLasso output file not found: ", DMR_file
 source("postprocess_methylasso.R")
 
 postprocess_methylasso(
-    input_file = file.path(output_dir, "DMRs.tsv"),
+    input_file = DMR_file,
     output_file = output_file_path
 )
 

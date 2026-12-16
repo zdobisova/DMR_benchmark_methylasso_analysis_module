@@ -101,16 +101,18 @@ system2(command = "Rscript",
     		))
 
 #Outputs `treatment_vs_control_dmrs.tsv` and a bunch of pdf files in output directory
-#Zip outputs to format expected by the master yaml 
-#MAY NEED EXTRA POSTPROCESSING TO GET TO ONE FORMAT REGARDLESS OF METHOD 
+
+#EXTRA POSTPROCESSING TO GET TO ONE FORMAT REGARDLESS OF METHOD 
+#Plus conversion to .bed format expected by the master yaml 
 
 DMR_file <- file.path(raw_methylasso_output_dir, paste0(group1_name, "_vs_", group2_name, "_dmrs.tsv"))
 if (!file.exists(DMR_file)) {stop("MethyLasso output file not found: ", DMR_file)}
 
-system2(
-    command = "gzip",
-    args = c("-c", shQuote(DMR_file)),
-    stdout = output_file_path
+source("postprocess_methylasso.R")
+
+postprocess_methylasso(
+    input_file = file.path(output_dir, "DMRs.tsv"),
+    output_file = output_file_path
 )
 
 unlink(input_dir, recursive = TRUE)

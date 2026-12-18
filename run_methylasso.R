@@ -62,18 +62,23 @@ raw_methylasso_output_dir <- paste0(output_dir, '/raw_methylasso_outputs/')
 
 # INSTALL METHYLASSO IF MISSING - remove in the final benchmark for reproducibility
 
-if (!requireNamespace("MethyLasso", quietly = TRUE)) {
-    message("Installing MethyLasso from source...")
-    message("Installation library: ", .Library)
-    install.packages("Methylasso/", repos = NULL, type = "source",lib = .Library)
-}
+#if (!requireNamespace("MethyLasso", quietly = TRUE)) {
+#    message("Installing MethyLasso from source...")
+#    message("Installation library: ", .Library)
+#    install.packages("Methylasso/", repos = NULL, type = "source",lib = .Library)}
 
-if (!requireNamespace("MethyLasso", quietly = TRUE)) {
-    stop("MethyLasso installation failed")}
+#if (!requireNamespace("MethyLasso", quietly = TRUE)) {
+#    stop("MethyLasso installation failed")}
+#message("MethyLasso version: ", packageVersion("MethyLasso"))
 
+
+# NOW WITH CONCURRENCY PROTECTION 
+
+status <- system2("bash", args = "install_methylasso.sh")
+
+if (status != 0L) {stop("MethyLasso installation script failed")}
+if (!requireNamespace("MethyLasso", quietly = TRUE)) {stop("MethyLasso installation failed")}
 message("MethyLasso version: ", packageVersion("MethyLasso"))
-
-
 
 #Check the input format 
 for (file in files) {

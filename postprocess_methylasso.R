@@ -26,21 +26,7 @@ postprocess_methylasso <- function(input_file, output_file) {
     #SHUFFLING and filtering out numC2
     df <- df[, c("chr", "start", "end", "numC", "mean_Meth1", "mean_Meth2", "delta",
      "cov_score", "p_value", "FDR")]
-     
-     
 
-    
-    # Select and reorder the columns
-    df <- df[, c(
-        "chr", "start", "end",
-        "diff", "FDR", "num.cpgs1"
-    )]
-
-    # Rename columns
-    colnames(df) <- c(
-        "chr", "start", "stop",
-        "delta", "p_value", "numC"
-    )
 
     # Save as a BED file
     write.table(
